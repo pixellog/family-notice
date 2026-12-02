@@ -4,7 +4,7 @@
 
 - `docs/` : GitHub Pages로 공개되는 폴더 (index.html + 암호화된 data.enc.json만 있음)
 - `notices.json` : 원문 기록 (로컬에만, git에 올라가지 않음)
-- `./set-password.sh` : 가족 비밀번호 설정/변경 (macOS 키체인에 저장)
+- `./set-password.sh` : 비밀번호 설정/변경 (macOS 키체인에 저장)
 - `./update.sh` : scraped.json 병합 → 암호화 → push. 비밀번호를 바꾼 뒤에는 `./update.sh --force`
 
 ## 알림장 추출 (학교종이 알림장 페이지에서 실행할 JS)
