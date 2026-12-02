@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>우리집 알림장</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf6ee;
+  --paper: #ffffff;
+  --ink: #2b2620;
+  --muted: #8a7f72;
+  --line: #ece3d5;
+  --accent: #f0743c;
+  --accent-soft: #fde7da;
+  --chip: #eef4ea;
+  --chip-ink: #3f6b33;
+  --mark: #fff1a8;
+  --shadow: 0 1px 2px rgba(60,40,20,.06), 0 6px 20px rgba(60,40,20,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a17;
+    --paper: #26231f;
+    --ink: #f1ebe2;
+    --muted: #a89d8f;
+    --line: #3a352f;
+    --accent: #ff8a55;
+    --accent-soft: #4a2c1d;
+    --chip: #2d3a28;
+    --chip-ink: #b6d9a8;
+    --mark: #5a4e1c;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+header { padding: 36px 0 20px; }
+.kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+h1 {
+  font-family: "Gowun Dodum", "Noto Sans KR", sans-serif;
+  font-size: 30px; margin: 4px 0 6px; font-weight: 400;
+}
+.status { color: var(--muted); font-size: 13px; }
+.search {
+  margin-top: 16px; width: 100%;
+  padding: 12px 14px; font: inherit; font-size: 15px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper); color: var(--ink);
+}
+.search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.card {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px 20px; margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+.card.latest { border: 2px solid var(--accent); padding: 22px 22px; }
+.card-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.date { font-weight: 700; font-size: 16px; }
+.latest .date { font-size: 19px; }
+.dow { color: var(--muted); font-size: 14px; }
+.badge {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+}
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.edited { font-size: 12px; color: var(--muted); }
+
+ol.items { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+ol.items li { position: relative; padding: 6px 0 6px 34px; border-top: 1px dashed var(--line); }
+ol.items li:first-child { border-top: 0; }
+ol.items li::before {
+  counter-increment: n; content: counter(n);
+  position: absolute; left: 0; top: 8px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 700; text-align: center; line-height: 22px;
+}
+p.text { margin: 4px 0; white-space: pre-wrap; }
+.day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 0 6px; border-radius: 6px; margin-right: 2px;
+  background: var(--chip); color: var(--chip-ink);
+}
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+h2.month {
+  font-size: 14px; color: var(--muted); font-weight: 500;
+  margin: 28px 4px 4px; letter-spacing: .03em;
+}
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+.lock {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+}
+.lock-box {
+  width: 100%; max-width: 360px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 20px; padding: 32px 24px; box-shadow: var(--shadow); text-align: center;
+}
+.lock-box .bell { font-size: 40px; }
+.lock-box h1 { font-size: 26px; margin: 8px 0 4px; }
+.lock-box p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+.lock-box input[type=password] {
+  width: 100%; padding: 14px; font: inherit; font-size: 16px; text-align: center;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink);
+}
+.lock-box input[type=password]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.lock-box button {
+  width: 100%; margin-top: 12px; padding: 14px; font: inherit; font-size: 16px; font-weight: 700;
+  border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer;
+}
+.lock-box button:disabled { opacity: .6; cursor: wait; }
+.remember { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.err { color: #d0402b; font-size: 14px; min-height: 22px; margin-top: 10px; }
+.logout { background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+[hidden] { display: none !important; }
+footer { margin-top: 36px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<section class="lock" id="lock">
+  <form class="lock-box" id="lockForm">
+    <div class="bell">🔔</div>
+    <h1>알림장</h1>
+    <p>가족 비밀번호를 입력해 주세요</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
+    <button type="submit" id="unlockBtn">열기</button>
+    <label class="remember"><input type="checkbox" id="remember"> 이 기기에서 기억하기</label>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</section>
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="kicker">🔔 2학년 5반</div>
+    <h1>알림장</h1>
+    <div class="status" id="status">불러오는 중…</div>
+    <input class="search" id="q" type="search" placeholder="검색 (예: 받아쓰기, 단원평가)" aria-label="알림장 검색">
+  </header>
+  <main id="list"></main>
+  <footer>학교종이 알림장을 자동으로 옮겨 온 가족용 페이지예요.<br><button class="logout" id="logout" type="button">이 기기에서 잠그기</button></footer>
+</div>
+<script>
+const $list = document.getElementById('list');
+const $status = document.getElementById('status');
+const $q = document.getElementById('q');
+let items = [];
+
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function parseDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function relDay(iso) {
+  const diff = Math.round((parseDate(todayISO()) - parseDate(iso)) / 86400000);
+  if (diff === 0) return '오늘';
+  if (diff === 1) return '어제';
+  if (diff < 7) return `${diff}일 전`;
+  return '';
+}
+
+// "1. ...\n\n2. ..." 형태면 번호 목록으로, 아니면 문단으로
+function renderBody(body, query) {
+  const paras = body.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  const numbered = paras.length > 1 && paras.every(p => /^\d+\s*[.)]/.test(p));
+  const fmt = t => {
+    let h = esc(t);
+    h = h.replace(/\((월|화|수|목|금|토|일)\)/g, '<span class="day">$1</span>');
+    if (query) {
+      const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      h = h.replace(re, m => `<mark>${m}</mark>`);
+    }
+    return h;
+  };
+  if (numbered) {
+    return '<ol class="items">' + paras.map(p => `<li>${fmt(p.replace(/^\d+\s*[.)]\s*/, ''))}</li>`).join('') + '</ol>';
+  }
+  return paras.map(p => `<p class="text">${fmt(p)}</p>`).join('');
+}
+
+function card(it, isLatest, query) {
+  const d = parseDate(it.date);
+  const rel = relDay(it.date);
+  const badge = rel === '오늘' ? '<span class="badge">오늘</span>'
+              : rel ? `<span class="badge soft">${rel}</span>` : '';
+  const edited = it.editedAt ? '<span class="edited">· 수정됨</span>' : '';
+  return `<article class="card${isLatest ? ' latest' : ''}">
+    <div class="card-head">
+      <span class="date">${d.getMonth()+1}월 ${d.getDate()}일</span>
+      <span class="dow">${DOW[d.getDay()]}요일</span>${badge}${edited}
+    </div>
+    ${renderBody(it.body, query)}
+  </article>`;
+}
+
+function render() {
+  const query = $q.value.trim();
+  const shown = query ? items.filter(it => it.body.toLowerCase().includes(query.toLowerCase())) : items;
+  if (!shown.length) { $list.innerHTML = `<div class="empty">${query ? '검색 결과가 없어요.' : '아직 알림장이 없어요.'}</div>`; return; }
+  let html = '', month = '';
+  shown.forEach((it, i) => {
+    const isLatest = !query && i === 0;
+    const m = it.date.slice(0, 7);
+    if (!isLatest && m !== month) {
+      const [y, mm] = m.split('-');
+      html += `<h2 class="month">${y}년 ${Number(mm)}월</h2>`;
+      month = m;
+    } else if (isLatest) {
+      month = '';
+    }
+    html += card(it, isLatest, query);
+  });
+  $list.innerHTML = html;
+}
+
+function fmtChecked(s) {
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  return `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+// ---- 비밀번호로 암호화된 데이터(data.enc.json) 풀기 ----
+const PW_KEY = 'school-notice-pw';
+const store = {
+  get() { try { return localStorage.getItem(PW_KEY); } catch { return null; } },
+  set(v) { try { localStorage.setItem(PW_KEY, v); } catch {} },
+  clear() { try { localStorage.removeItem(PW_KEY); } catch {} },
+};
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function decrypt(enc, password) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: fromB64(enc.salt), iterations: enc.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(enc.iv) }, key, fromB64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function unlock(password, remember) {
+  const r = await fetch('data.enc.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('load');
+  const enc = await r.json();
+  let data;
+  try { data = await decrypt(enc, password); } catch { throw new Error('pw'); }
+  if (remember) store.set(password);
+  items = data.items || [];
+  $status.textContent = `마지막 확인 ${fmtChecked(data.checkedAt)} · 총 ${items.length}개`;
+  document.getElementById('lock').hidden = true;
+  document.getElementById('app').hidden = false;
+  render();
+}
+
+const $err = document.getElementById('err');
+const $btn = document.getElementById('unlockBtn');
+document.getElementById('lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $err.textContent = ''; $btn.disabled = true; $btn.textContent = '여는 중…';
+  try {
+    await unlock(document.getElementById('pw').value, document.getElementById('remember').checked);
+  } catch (err) {
+    $err.textContent = err.message === 'pw' ? '비밀번호가 맞지 않아요.' : '알림장을 불러오지 못했어요. 잠시 후 다시 해 주세요.';
+  } finally { $btn.disabled = false; $btn.textContent = '열기'; }
+});
+document.getElementById('logout').addEventListener('click', () => { store.clear(); location.reload(); });
+
+const saved = store.get();
+if (saved) unlock(saved, false).catch(() => { store.clear(); });
+else document.getElementById('pw').focus();
+
+$q.addEventListener('input', render);
+</script>
+</body>
+</html>

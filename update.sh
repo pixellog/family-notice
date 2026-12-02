@@ -1,0 +1,13 @@
+#!/bin/zsh
+# 예약 작업이 호출: scraped.json → notices.json 병합 → 암호화 → 바뀌었으면 GitHub에 push
+set -e
+cd "$(dirname "$0")"
+export PYTHONIOENCODING=utf-8
+RESULT=$(python3 merge.py scraped.json)
+echo "$RESULT"
+if [[ "$RESULT" == *"NEW=0 CHANGED=0"* && -f docs/data.enc.json && "$1" != "--force" ]]; then
+  echo "NO_CHANGE"; exit 0
+fi
+node encrypt.mjs
+git add -A docs
+git commit -q -m "알림장 업데이트 ($RESULT)" && git push -q && echo "PUSHED"
