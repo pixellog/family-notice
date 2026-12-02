@@ -1,6 +1,6 @@
 # 알림장 가족 페이지
 
-학교종이 2학년 5반 알림장을 읽어 와서, 가족 비밀번호로 암호화한 뒤 GitHub Pages에 올립니다.
+// 학교종이 2학년 5반 알림장을 읽어 와서, 가족 비밀번호로 암호화한 뒤 GitHub Pages에 올립니다.
 
 - `docs/` : GitHub Pages로 공개되는 폴더 (index.html + 암호화된 data.enc.json만 있음)
 - `notices.json` : 원문 기록 (로컬에만, git에 올라가지 않음)
