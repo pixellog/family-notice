@@ -127,6 +127,88 @@ h2.month {
 .err { color: #d0402b; font-size: 14px; min-height: 22px; margin-top: 10px; }
 .logout { background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
 [hidden] { display: none !important; }
+/* ---- 탭 ---- */
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 16px;
+  background: var(--line); padding: 4px; border-radius: 14px;
+}
+.tab {
+  font: inherit; font-size: 15px; font-weight: 500; border: 0; border-radius: 10px;
+  padding: 9px 0; background: transparent; color: var(--muted); cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--paper); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
+
+/* ---- 주간 시간표 ---- */
+:root {
+  --s-kor: #fde3dc; --s-kor-ink: #b23c1e;
+  --s-math: #dde9fb; --s-math-ink: #2457a6;
+  --s-life: #e2f2dc; --s-life-ink: #33702a;
+  --s-cre: #ece3f7; --s-cre-ink: #6a3fa0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --s-kor: #4a2a22; --s-kor-ink: #ffb39e;
+    --s-math: #22324a; --s-math-ink: #a9c8f5;
+    --s-life: #263a22; --s-life-ink: #b3dca6;
+    --s-cre: #34284a; --s-cre-ink: #d2bdf2;
+  }
+}
+.weeknav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; }
+.weeknav button {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); font-size: 20px; cursor: pointer;
+}
+.weeknav button:disabled { opacity: .3; cursor: default; }
+.weeknav .wk { text-align: center; }
+.weeknav .wk b { display: block; font-size: 17px; }
+.weeknav .wk span { font-size: 13px; color: var(--muted); }
+
+.today-card { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.today-card .lbl { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.today-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tt { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.tt th { font-size: 13px; font-weight: 700; padding: 4px 0 6px; color: var(--muted); }
+.tt th small { display: block; font-weight: 400; font-size: 11px; }
+.tt th.today { color: var(--accent); }
+.tt th.pcol { width: 26px; }
+.tt td.p { text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; }
+.tt td.c {
+  position: relative; text-align: center; border-radius: 10px; padding: 8px 2px; height: 50px;
+  font-size: 14px; font-weight: 700; line-height: 1.2;
+}
+.tt td.c small { display: block; font-size: 11px; font-weight: 500; opacity: .85; margin-top: 2px; }
+.tt td.c.today { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tt td.c.chg::after {
+  content: "특별"; position: absolute; top: -6px; right: -2px; font-size: 9px; font-weight: 700;
+  background: var(--accent); color: #fff; border-radius: 6px; padding: 0 4px; line-height: 15px;
+}
+.tt td.empty { background: transparent; border: 1px dashed var(--line); }
+.chip { display: inline-block; border-radius: 8px; padding: 3px 8px; font-size: 13px; font-weight: 700; }
+.s-kor { background: var(--s-kor); color: var(--s-kor-ink); }
+.s-math { background: var(--s-math); color: var(--s-math-ink); }
+.s-life { background: var(--s-life); color: var(--s-life-ink); }
+.s-cre { background: var(--s-cre); color: var(--s-cre-ink); }
+.s-etc { background: var(--line); color: var(--ink); }
+.legend { font-size: 12px; color: var(--muted); margin: 8px 2px 0; line-height: 1.6; }
+
+.sec-title { font-size: 15px; font-weight: 700; margin: 24px 4px 4px; }
+.notes p { margin: 0; padding: 8px 0; border-top: 1px dashed var(--line); }
+.notes p:first-child { border-top: 0; padding-top: 0; }
+details.subj { border-top: 1px solid var(--line); }
+details.subj:first-of-type { border-top: 0; }
+details.subj summary {
+  list-style: none; cursor: pointer; padding: 10px 0; display: flex; align-items: center; gap: 8px; font-weight: 700;
+}
+details.subj summary::-webkit-details-marker { display: none; }
+details.subj summary::after { content: "›"; margin-left: auto; color: var(--muted); transition: transform .15s; }
+details.subj[open] summary::after { transform: rotate(90deg); }
+details.subj summary .cnt { font-size: 12px; color: var(--muted); font-weight: 400; }
+.lesson { padding: 6px 0 8px 2px; border-top: 1px dashed var(--line); }
+.lesson .what { font-size: 15px; }
+.lesson .meta { font-size: 12px; color: var(--muted); }
+.src { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+
 footer { margin-top: 36px; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
@@ -144,12 +226,17 @@ footer { margin-top: 36px; color: var(--muted); font-size: 12px; text-align: cen
 </section>
 <div class="wrap" id="app" hidden>
   <header>
-    <div class="kicker">🔔 2학년 5반</div>
-    <h1>알림장</h1>
+    <div class="kicker" id="kicker">🔔 우리 반</div>
+    <h1 id="pageTitle">알림장</h1>
     <div class="status" id="status">불러오는 중…</div>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab" data-tab="notice" aria-selected="true">📒 알림장</button>
+      <button type="button" role="tab" class="tab" data-tab="week" aria-selected="false">🗓️ 시간표</button>
+    </nav>
     <input class="search" id="q" type="search" placeholder="검색 (예: 받아쓰기, 단원평가)" aria-label="알림장 검색">
   </header>
   <main id="list"></main>
+  <main id="weekView" hidden></main>
   <footer>학교종이 알림장을 자동으로 옮겨 온 가족용 페이지예요.<br><button class="logout" id="logout" type="button">이 기기에서 잠그기</button></footer>
 </div>
 <script>
@@ -260,10 +347,126 @@ async function unlock(password, remember) {
   try { data = await decrypt(enc, password); } catch { throw new Error('pw'); }
   if (remember) store.set(password);
   items = data.items || [];
-  $status.textContent = `마지막 확인 ${fmtChecked(data.checkedAt)} · 총 ${items.length}개`;
+  weeks = data.weeks || [];
+  weekIdx = pickWeek();
+  const cls = weeks[0]?.timetable?.class;
+  if (cls) document.getElementById('kicker').textContent = '🔔 ' + cls;
+  $status.textContent = `마지막 확인 ${fmtChecked(data.checkedAt)} · 알림장 ${items.length}개`;
   document.getElementById('lock').hidden = true;
   document.getElementById('app').hidden = false;
   render();
+  renderWeek();
+  let t = null; try { t = localStorage.getItem('school-notice-tab'); } catch {}
+  showTab(t === 'week' ? 'week' : 'notice');
+}
+
+// ---- 탭 ----
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.getElementById('list').hidden = name !== 'notice';
+  $q.hidden = name !== 'notice';
+  document.getElementById('weekView').hidden = name !== 'week';
+  document.getElementById('pageTitle').textContent = name === 'week' ? '시간표' : '알림장';
+  try { localStorage.setItem('school-notice-tab', name); } catch {}
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+// ---- 주간학습안내 / 시간표 ----
+let weeks = [], weekIdx = 0; // weeks: 최신 주가 앞
+const SUBJ_SHORT = { '바': '바른', '슬': '슬기', '즐': '즐거운', '자': '자율', '동': '동아리', '진': '진로', '봉': '봉사' };
+const SUBJ_NAME = { '바': '바른 생활', '슬': '슬기로운 생활', '즐': '즐거운 생활', '자': '자율활동', '동': '동아리', '진': '진로활동', '봉': '봉사활동' };
+function subjClass(s) {
+  if (!s) return 's-etc';
+  if (s.startsWith('국어')) return 's-kor';
+  if (s.startsWith('수학')) return 's-math';
+  if (s.startsWith('창')) return 's-cre';
+  if (/^기억|^바|^슬|^즐|\((바|슬|즐)\)/.test(s)) return 's-life';
+  return 's-etc';
+}
+function cellHTML(s) {
+  const m = s.match(/^(.+?)\((.)\)$/);
+  if (!m) return esc(s);
+  const main = m[1] === '창' ? '창체' : m[1];
+  return `${esc(main)}<small>${esc(SUBJ_SHORT[m[2]] || m[2])}</small>`;
+}
+// 오늘이 속한 주 → 없으면 가장 가까운 다음 주 → 없으면 최신 주
+function pickWeek() {
+  const t = todayISO();
+  let i = weeks.findIndex(w => w.start <= t && t <= w.end);
+  if (i >= 0) return i;
+  const upcoming = weeks.map((w, j) => [w, j]).filter(([w]) => w.start > t);
+  if (upcoming.length) return upcoming[upcoming.length - 1][1];
+  return 0;
+}
+const md = iso => { const d = parseDate(iso); return `${d.getMonth()+1}/${d.getDate()}`; };
+
+function renderWeek() {
+  const $w = document.getElementById('weekView');
+  if (!weeks.length) { $w.innerHTML = '<div class="empty">아직 주간학습안내가 없어요.</div>'; return; }
+  const w = weeks[weekIdx];
+  const tt = w.timetable, t = todayISO();
+  const todayCol = tt.days.indexOf(t);
+  const hl = new Set((tt.highlights || []).map(([p, d]) => `${p}-${d}`));
+  const rel = t < w.start ? '다음 주' : t > w.end ? '지난 주' : '이번 주';
+
+  let h = `<div class="weeknav">
+    <button type="button" id="wPrev" aria-label="이전 주" ${weekIdx >= weeks.length - 1 ? 'disabled' : ''}>‹</button>
+    <div class="wk"><b>${rel} · ${w.semester}학기 ${w.week}주</b><span>${md(w.start)}(월) ~ ${md(w.end)}(금)</span></div>
+    <button type="button" id="wNext" aria-label="다음 주" ${weekIdx <= 0 ? 'disabled' : ''}>›</button>
+  </div>`;
+
+  if (todayCol >= 0) {
+    const subs = tt.periods.map(r => r[todayCol]).filter(Boolean);
+    h += `<div class="today-card"><div class="lbl">오늘 ${DOW[parseDate(t).getDay()]}요일 · ${subs.length}교시</div>
+      <div class="chips">${subs.map(s => `<span class="chip ${subjClass(s)}">${esc(s.replace(/^창\(/, '창체(').replace(/^(.+)\((.)\)$/, (_, a, b) => `${a} ${SUBJ_NAME[b] || b}`))}</span>`).join('')}</div></div>`;
+  }
+
+  h += `<article class="card" style="padding:14px 10px 12px"><table class="tt"><thead><tr><th class="pcol"></th>`;
+  tt.days.forEach((d, i) => {
+    h += `<th class="${i === todayCol ? 'today' : ''}">${DOW[parseDate(d).getDay()]}<small>${md(d)}</small></th>`;
+  });
+  h += `</tr></thead><tbody>`;
+  tt.periods.forEach((row, p) => {
+    h += `<tr><td class="p">${p + 1}</td>`;
+    row.forEach((s, d) => {
+      if (!s) { h += `<td class="c empty" aria-label="수업 없음"></td>`; return; }
+      const cls = ['c', subjClass(s), d === todayCol ? 'today' : '', hl.has(`${p}-${d}`) ? 'chg' : ''].join(' ');
+      h += `<td class="${cls}">${cellHTML(s)}</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table>
+    <div class="legend">기억 = 바른·슬기로운·즐거운 생활 통합 · 창체 = 창의적 체험활동 · <b style="color:var(--accent)">특별</b> = 안내문에 색으로 표시된 시간</div>
+  </article>`;
+
+  if (w.notes && w.notes.length) {
+    h += `<div class="sec-title">📮 가정통신</div><article class="card notes">${w.notes.map(n => `<p>${esc(n)}</p>`).join('')}</article>`;
+  }
+
+  if (w.lessons && w.lessons.length) {
+    const groups = [];
+    w.lessons.forEach(l => {
+      let g = groups.find(g => g.subject === l.subject);
+      if (!g) groups.push(g = { subject: l.subject, rows: [] });
+      g.rows.push(l);
+    });
+    h += `<div class="sec-title">📚 이번 주 배우는 내용</div><article class="card" style="padding:6px 18px">`;
+    groups.forEach(g => {
+      h += `<details class="subj"><summary><span class="chip ${subjClass(g.subject)}">${esc(g.subject)}</span><span class="cnt">${g.rows.length}차시</span></summary>`;
+      g.rows.forEach(l => {
+        const meta = [l.unit !== g.subject ? l.unit : '', l.pages ? (/^\d/.test(l.pages) ? `${l.pages}쪽` : l.pages) : '', l.session ? `${l.session}차시` : '']
+          .filter(Boolean).map(esc).join(' · ');
+        h += `<div class="lesson"><div class="what">${esc(l.content)}</div>${meta ? `<div class="meta">${meta}</div>` : ''}</div>`;
+      });
+      h += `</details>`;
+    });
+    h += `</article>`;
+  }
+  h += `<div class="src">학교안내문 「${esc(w.postTitle || '')}」에서 옮겨 왔어요</div>`;
+
+  $w.innerHTML = h;
+  document.getElementById('wPrev')?.addEventListener('click', () => { weekIdx++; renderWeek(); });
+  document.getElementById('wNext')?.addEventListener('click', () => { weekIdx--; renderWeek(); });
 }
 
 const $err = document.getElementById('err');
