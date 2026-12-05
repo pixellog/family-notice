@@ -11,3 +11,5 @@ fi
 node encrypt.mjs
 git add -A docs
 git commit -q -m "알림장 업데이트 ($RESULT)" && git push -q && echo "PUSHED"
+# 새 글이 있을 때만 Mac 알림
+[[ "$RESULT" != *"NEW=0"* ]] && ./notify.sh || true
