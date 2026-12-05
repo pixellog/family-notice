@@ -1,6 +1,6 @@
 // notices.json을 가족 비밀번호로 암호화해 docs/data.enc.json으로 저장합니다.
 // 비밀번호는 macOS 키체인(set-password.sh로 저장)에서 읽어요.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,15 @@ function getPassword() {
 }
 
 const b64 = buf => Buffer.from(buf).toString('base64');
-const plain = readFileSync(join(HERE, 'notices.json'));
+const notices = JSON.parse(readFileSync(join(HERE, 'notices.json'), 'utf8'));
+// 주간학습안내(weekly/*.json)도 함께 묶어서 암호화
+const wdir = join(HERE, 'weekly');
+notices.weeks = existsSync(wdir)
+  ? readdirSync(wdir).filter(f => f.endsWith('.json'))
+      .map(f => JSON.parse(readFileSync(join(wdir, f), 'utf8')))
+      .sort((a, b) => b.start.localeCompare(a.start))
+  : [];
+const plain = new TextEncoder().encode(JSON.stringify(notices));
 const salt = crypto.getRandomValues(new Uint8Array(16));
 const iv = crypto.getRandomValues(new Uint8Array(12));
 const base = await subtle.importKey('raw', new TextEncoder().encode(getPassword()), 'PBKDF2', false, ['deriveKey']);
