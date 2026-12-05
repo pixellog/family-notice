@@ -10,6 +10,7 @@ if [[ "$RESULT" == *"NEW=0 CHANGED=0"* && -f docs/data.enc.json && "$1" != "--fo
 fi
 node encrypt.mjs
 git add -A docs
-git commit -q -m "알림장 업데이트 ($RESULT)" && git push -q && echo "PUSHED"
+git commit -q -m "알림장 업데이트 ($RESULT)"
+git pull -q --rebase && git push -q && echo "PUSHED"
 # 새 글이 있을 때만 Mac 알림
 [[ "$RESULT" != *"NEW=0"* ]] && ./notify.sh || true
